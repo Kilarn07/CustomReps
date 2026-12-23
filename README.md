@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.png" alt="CustomRep" width="160"/>
+  <img src="docs/logo.png" alt="CustomRep" width="720"/>
 </p>
 
 # CustomReps — Réputations Perso
