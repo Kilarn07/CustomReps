@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" alt="CustomRep" width="160"/>
+</p>
+
 # CustomReps — Réputations Perso
 
 Addon WoW (Mainline 12.x) de gestion de **réputations personnalisées** : 
@@ -14,6 +18,20 @@ Addon WoW (Mainline 12.x) de gestion de **réputations personnalisées** :
 - **Journal de quêtes** : par réputation, avec onglets *En cours / Terminées*. Chaque quête validée rapporte des points de réputation (annonce dans le chat).
 - **Import de réputations prédéfinies** : partagez vos factions grâce à des fichiers `.lua` simples, avec fenêtre de prévisualisation avant import.
 - **Bouton minimap** : cliquer pour ouvrir/fermer, glisser pour le déplacer, halo bleuté au survol.
+
+## Captures d'écran
+
+**Fenêtre principale et fiche détaillée d'une réputation**
+
+![Fenêtre principale et fiche de réputation](docs/fiche-reputation.png)
+
+**Journal de quêtes et formulaire de création**
+
+![Journal de quêtes et création de quête](docs/journal-quetes.png)
+
+**Détail d'une quête**
+
+![Détail d'une quête](docs/detail-quete.png)
 
 ## Installation
 
