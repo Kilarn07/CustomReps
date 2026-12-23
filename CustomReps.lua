@@ -1762,6 +1762,14 @@ local function CreateRepFromInput(name)
     end
 end
 
+local function GetPopupEditBox(self)
+    local eb = self.editBox or self.EditBox
+    if not eb and self.GetName then
+        eb = _G[self:GetName() .. "EditBox"]
+    end
+    return eb
+end
+
 StaticPopupDialogs["CUSTREP_CREATE_REP"] = {
     text = "Nom de la nouvelle réputation :",
     button1 = OKAY,
@@ -1769,11 +1777,15 @@ StaticPopupDialogs["CUSTREP_CREATE_REP"] = {
     hasEditBox = 1,
     maxLetters = 40,
     OnShow = function(self)
-        self.editBox:SetText("")
-        self.editBox:SetFocus()
+        local eb = GetPopupEditBox(self)
+        if eb then
+            eb:SetText("")
+            eb:SetFocus()
+        end
     end,
     OnAccept = function(self)
-        CreateRepFromInput(self.editBox:GetText())
+        local eb = GetPopupEditBox(self)
+        CreateRepFromInput(eb and eb:GetText() or "")
     end,
     EditBoxOnEnterPressed = function(self)
         CreateRepFromInput(self:GetText())
