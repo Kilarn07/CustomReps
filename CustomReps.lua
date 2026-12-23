@@ -24,8 +24,6 @@ local PANEL_BACKDROP = {
     edgeSize = 32,
     insets = { left = 8, right = 8, top = 8, bottom = 8 },
 }
-local RED_BUTTON_UP = "Interface\\Buttons\\UI-DialogBox-Button-Up"
-local RED_BUTTON_DOWN = "Interface\\Buttons\\UI-DialogBox-Button-Down"
 local ROW_HEIGHT = 40
 local ROW_SPACING = 8
 local FRAME_WIDTH = 300
@@ -54,16 +52,10 @@ local function SetTextureColor(tex, r, g, b, a)
     end
 end
 
-local function BuildRedButton(parent, name, text, width)
-    local btn = CreateFrame("Button", name, parent)
-    btn:SetSize(width or 100, 32)
-    btn:SetNormalTexture(RED_BUTTON_UP)
-    btn:SetPushedTexture(RED_BUTTON_DOWN)
-    btn:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-    local fs = btn:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    fs:SetPoint("CENTER", btn, "CENTER", 0, 2)
-    fs:SetText(text)
-    btn.text = fs
+local function BuildStandardButton(parent, name, text, width)
+    local btn = CreateFrame("Button", name, parent, "UIPanelButtonTemplate")
+    btn:SetSize(width or 100, 22)
+    btn:SetText(text)
     return btn
 end
 
@@ -837,7 +829,7 @@ local function BuildRepFrame()
     repDescText:SetPoint("RIGHT", repContent, "RIGHT", -16, 0)
     repDescText:SetJustifyH("LEFT")
 
-    local editBtn = BuildRedButton(repContent, "CustomRepsRepEditButton", "Editer", 90)
+    local editBtn = BuildStandardButton(repContent, "CustomRepsRepEditButton", "Editer", 90)
     editBtn:SetPoint("BOTTOMLEFT", repFrame, "BOTTOMLEFT", 14, 14)
     editBtn:SetScript("OnClick", function()
         SafeCall(function()
@@ -845,7 +837,7 @@ local function BuildRepFrame()
         end)
     end)
 
-    local delBtn = BuildRedButton(repContent, "CustomRepsRepDeleteButton", "Supprimer", 110)
+    local delBtn = BuildStandardButton(repContent, "CustomRepsRepDeleteButton", "Supprimer", 110)
     delBtn:SetPoint("LEFT", editBtn, "RIGHT", 10, 0)
     delBtn:SetScript("OnClick", function()
         ConfirmRemoveRep(currentRep)
@@ -1144,7 +1136,7 @@ local function BuildImportFrame()
     importEmptyText:SetJustifyH("LEFT")
     importEmptyText:SetText("Aucune réputation à importer.\nDéposez un fichier dans le dossier Imports et ajoutez une ligne correspondante dans le fichier CustomReps.toc.")
 
-    local confirmBtn = BuildRedButton(importFrame, "CustomRepsImportConfirmButton", "Importer", 110)
+    local confirmBtn = BuildStandardButton(importFrame, "CustomRepsImportConfirmButton", "Importer", 110)
     confirmBtn:SetPoint("BOTTOMLEFT", importFrame, "BOTTOMLEFT", 14, 14)
     confirmBtn:SetScript("OnClick", function()
         local parsed = importSelected
@@ -1172,7 +1164,7 @@ local function BuildImportFrame()
         importFrame:Hide()
     end)
 
-    local cancelBtn = BuildRedButton(importFrame, nil, "Fermer", 80)
+    local cancelBtn = BuildStandardButton(importFrame, nil, "Fermer", 80)
     cancelBtn:SetPoint("BOTTOMRIGHT", importFrame, "BOTTOMRIGHT", -14, 14)
     cancelBtn:SetScript("OnClick", function()
         importFrame:Hide()
@@ -1502,7 +1494,7 @@ ShowQuestDetail = function(quest)
     AddText("Conditions de succès :", 1, 0.82, 0)
     AddText(quest.success or "-")
 
-    local editBtn = BuildRedButton(questContent, nil, "Editer", 80)
+    local editBtn = BuildStandardButton(questContent, nil, "Editer", 80)
     editBtn:SetPoint("BOTTOMLEFT", questFrame, "BOTTOMLEFT", 14, 14)
     editBtn:SetScript("OnClick", function()
         SafeCall(function()
@@ -1511,7 +1503,7 @@ ShowQuestDetail = function(quest)
     end)
     table.insert(questWidgets, editBtn)
 
-    local delBtn = BuildRedButton(questContent, nil, "Supprimer", 100)
+    local delBtn = BuildStandardButton(questContent, nil, "Supprimer", 100)
     delBtn:SetPoint("LEFT", editBtn, "RIGHT", 10, 0)
     delBtn:SetScript("OnClick", function()
         StaticPopup_Show("CUSTREP_QUEST_REMOVE", quest.title, nil, quest)
@@ -1519,7 +1511,7 @@ ShowQuestDetail = function(quest)
     table.insert(questWidgets, delBtn)
 
     if not quest.done then
-        local doneBtn = BuildRedButton(questContent, nil, "Quête terminée", 140)
+        local doneBtn = BuildStandardButton(questContent, nil, "Quête terminée", 140)
         doneBtn:SetPoint("BOTTOMLEFT", questFrame, "BOTTOMLEFT", 14, 54)
         doneBtn:SetScript("OnClick", function()
             CompleteQuest(quest)
@@ -1527,7 +1519,7 @@ ShowQuestDetail = function(quest)
         table.insert(questWidgets, doneBtn)
     end
 
-    local backBtn = BuildRedButton(questContent, nil, "Retour", 80)
+    local backBtn = BuildStandardButton(questContent, nil, "Retour", 80)
     backBtn:SetPoint("BOTTOMRIGHT", questFrame, "BOTTOMRIGHT", -14, 14)
     backBtn:SetScript("OnClick", function()
         SafeCall(ShowQuestList)
