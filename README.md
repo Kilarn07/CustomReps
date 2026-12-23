@@ -8,7 +8,7 @@ Addon WoW (Mainline 12.x) de gestion de **réputations personnalisées** :
 - Créer une réputation de votre choix (une faction qui existe en jeu mais qui n'a pas de réputation, une faction de votre invention, une guilde, un PNJ...)
 - Associer des quêtes RP à cette réputation, en décrivant simplement une description de la quête, une condition de succès et un montant de points de réputation gagnés.
 
-![Version](https://img.shields.io/badge/version-1.2.1-blue) ![Interface](https://img.shields.io/badge/Interface-120105-orange)
+![Version](https://img.shields.io/badge/version-1.2.1-blue) ![Interface](https://img.shields.io/badge/Interface-16001-orange)
 
 ## Fonctionnalités
 
