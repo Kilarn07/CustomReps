@@ -11,3 +11,4 @@ CustomReps.lua
 # Pour importer la vôtre : déposez votre fichier dans ce dossier Imports
 # puis ajoutez une ligne ci-dessous (exemple : Imports\Ma-Guilde.lua).
 Imports\Exemple-Guilde-des-Marchands.lua
+Imports\\Ligue_des_explorateurs.lua
