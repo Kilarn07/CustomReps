@@ -1,4 +1,4 @@
-## Interface: 120105
+## Interface: 16001
 ## Title: Réputations Perso
 ## Notes: Suivi de réputations personnalisées pour le jeu de rôle. Ajoutez des points à la main, avec les barres de réputation de WoW.
 ## Author: Vous
