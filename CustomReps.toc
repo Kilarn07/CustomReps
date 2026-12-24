@@ -2,10 +2,13 @@
 ## Title: Réputations Perso
 ## Notes: Suivi de réputations personnalisées pour le jeu de rôle. Ajoutez des points à la main, avec les barres de réputation de WoW.
 ## Author: Vous
-## Version: 1.2.1
+## Version: 2.0.0
 ## SavedVariables: CustomRepsDB
 
-CustomReps.lua
+Core.lua
+Imports.lua
+Main.lua
+Pages.lua
 
 # Imports de réputations prédéfinies : un fichier .lua par réputation.
 # Pour importer la vôtre : déposez votre fichier dans ce dossier Imports
