@@ -46,17 +46,10 @@ local function NewPage(pageName, backTarget)
     page:SetAllPoints(CR.rightPane)
 
     if backTarget then
-        local back = CreateFrame("Button", frameName .. "BackButton", page, "UIPanelCloseButton")
-        back:SetSize(30, 30)
-        back:SetPoint("TOPRIGHT", page, "TOPRIGHT", -22, -2)
-        local pushedTex = back:GetPushedTexture()
-        if type(pushedTex) == "table" and pushedTex.SetTexCoord then
-            pushedTex:SetTexCoord(0, 1, 1, 1, 0, 0, 1, 0)
-        end
-        local normalTex = back:GetNormalTexture()
-        if type(normalTex) == "table" and normalTex.SetTexCoord then
-            normalTex:SetTexCoord(0, 1, 1, 1, 0, 0, 1, 0)
-        end
+        local back = CreateFrame("Button", frameName .. "BackButton", page, "UIPanelButtonTemplate")
+        back:SetSize(80, 22)
+        back:SetPoint("TOPRIGHT", page, "TOPRIGHT", -22, -4)
+        back:SetText("Retour")
         back:SetScript("OnClick", function()
             if type(backTarget) == "function" then
                 backTarget()
