@@ -4,7 +4,7 @@
 
 # CustomRep
 
-Addon WoW (Mainline 12.x) de gestion de **réputations personnalisées** : 
+Addon WoW (WoW Forever, interface 16001) de gestion de **réputations personnalisées** : 
 - Créer une réputation de votre choix (une faction qui existe en jeu mais qui n'a pas de réputation, une faction de votre invention, une guilde, un PNJ...)
 - Associer des quêtes RP à cette réputation, en décrivant simplement une description de la quête, une condition de succès et un montant de points de réputation gagnés.
 
@@ -12,7 +12,7 @@ Addon WoW (Mainline 12.x) de gestion de **réputations personnalisées** :
 
 ## Fonctionnalités
 
-- **Fenêtre unique à deux volets** (80 % de l'écran) : à gauche la liste des réputations avec barres de progression et paliers officiels (Haïe → Exaltée) et réordonnancement ▲▼ ; à droite une page contextuelle (accueil, création, import, fiche, journal de quêtes, détail de quête).
+- **Fenêtre unique à deux volets** (80 % de l'écran) : à gauche la liste des réputations avec barres de progression et paliers officiels (Haïe → Exaltée) et réordonnancement ▲▼ ; à droite une page contextuelle (accueil, création, import, fiche, journal de quêtes, détail et édition de quête).
 - **Réputations par personnage** : chaque personnage du compte possède ses propres réputations, quêtes et position de fenêtre. Un nouveau personnage démarre avec l'addon vierge.
 - **Création guidée** : nom, description multi-lignes et palier de départ (la valeur initiale est fixée au minimum du palier choisi).
 - **Journal de quêtes** : par réputation, avec onglets *En cours / Terminées*. Chaque quête validée rapporte des points de réputation (annonce dans le chat).
@@ -21,17 +21,21 @@ Addon WoW (Mainline 12.x) de gestion de **réputations personnalisées** :
 
 ## Captures d'écran
 
-**Fenêtre principale et fiche détaillée d'une réputation**
+**Fenêtre principale — volet gauche (liste) et page d'accueil**
 
-![Fenêtre principale et fiche de réputation](docs/fiche-reputation.png)
+![Fenêtre principale et page d'accueil](screenshots/accueil.png)
 
-**Journal de quêtes et formulaire de création**
+**Fiche d'une réputation — barre de progression, quêtes terminées, description**
 
-![Journal de quêtes et création de quête](docs/journal-quetes.png)
+![Fiche d'une réputation](screenshots/fiche-reputation.png)
 
-**Détail d'une quête**
+**Journal de quêtes — onglets En cours / Terminées et gains de réputation**
 
-![Détail d'une quête](docs/detail-quete.png)
+![Journal de quêtes](screenshots/journal-quetes.png)
+
+**Détail d'une quête — statut, description, conditions, récompense**
+
+![Détail d'une quête](screenshots/detail-quete.png)
 
 ## Installation
 
@@ -45,7 +49,8 @@ Addon WoW (Mainline 12.x) de gestion de **réputations personnalisées** :
    ├── Pages.lua         (pages du volet droit)
    ├── Imports/
    │   ├── Exemple-Guilde-des-Marchands.lua
-   │   └── Ligue_des_explorateurs.lua
+   │   ├── Ligue_des_explorateurs.lua
+   │   └── Egide.lua
    └── Media/
        ├── Logo
        └── Logo_low_pixel_bg
@@ -65,12 +70,12 @@ Addon WoW (Mainline 12.x) de gestion de **réputations personnalisées** :
 - **Clic gauche** sur la barre de la minimap : ouvrir/fermer la fenêtre — **glisser** pour la déplacer.
 - **Volet gauche** : clic gauche sur une réputation → journal de quêtes ; clic droit → fiche détaillée.
 - **Page d'accueil** (volet droit) : création et import de réputations.
-- **Fiche d'une réputation** : description, barre de progression, compteur de quêtes X/Y, édition.
-- **Détail d'une quête** : description, conditions, récompense, validation (« Quête terminée ») et édition (clic droit sur la quête dans le journal = édition directe).
+- **Fiche d'une réputation** : barre de progression, compteur de quêtes X/Y, description, édition et suppression.
+- **Détail d'une quête** : statut, description, conditions, récompense ; boutons *Editer*, *Supprimer* et *Quête terminée* (clic droit sur la quête dans le journal = édition directe).
 
 ## Importer une réputation
 
-Un fichier `.lua` par réputation dans le dossier `Imports/` (voir l'exemple fourni) :
+Un fichier `.lua` par réputation dans le dossier `Imports/` (trois exemples fournis) :
 
 ```lua
 CustomRepsImports = CustomRepsImports or {}
