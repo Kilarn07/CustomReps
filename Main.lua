@@ -318,9 +318,6 @@ function CR.BuildMainWindow()
     title:SetPoint("LEFT", header, "LEFT", 14, 0)
     title:SetText("CustomRep")
 
-    local logo = CR.BuildLogo(header, 36)
-    logo:SetPoint("TOPLEFT", header, "TOPLEFT", 14, -4)
-
     local close = CreateFrame("Button", nil, header, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", header, "TOPRIGHT", -2, -2)
     close:SetScript("OnClick", function()
@@ -353,10 +350,8 @@ function CR.BuildMainWindow()
     listScroll:SetScrollChild(listContent)
 
     local sb = listScroll.ScrollBar
-    if type(sb) == "table" and sb.ClearAllPoints then
-        sb:ClearAllPoints()
-        sb:SetPoint("TOPLEFT", leftPane, "TOPLEFT", -12, -20)
-        sb:SetPoint("BOTTOMLEFT", leftPane, "BOTTOMLEFT", -12, 20)
+    if type(sb) == "table" and sb.Hide then
+        sb:Hide()
     end
 
     local emptyText = listContent:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")

@@ -587,13 +587,6 @@ local function BuildJournalPage()
     content:SetHeight(10)
     scroll:SetScrollChild(content)
 
-    local sb = scroll.ScrollBar
-    if type(sb) == "table" and sb.ClearAllPoints then
-        sb:ClearAllPoints()
-        sb:SetPoint("TOPLEFT", page, "TOPRIGHT", -22, -130)
-        sb:SetPoint("BOTTOMLEFT", page, "TOPRIGHT", -22, 24)
-    end
-
     local function BuildTab(x, label, value)
         local tab = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
         tab:SetSize(92, 22)
