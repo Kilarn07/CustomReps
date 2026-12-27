@@ -670,8 +670,9 @@ local function BuildJournalPage()
         else
             for _, q in ipairs(quests) do
                 local rowBtn = CreateFrame("Button", nil, content)
-                rowBtn:SetSize(320, 28)
+                rowBtn:SetHeight(28)
                 rowBtn:SetPoint("TOPLEFT", content, "TOPLEFT", 4, y)
+                rowBtn:SetPoint("RIGHT", scroll, "RIGHT", -24, 0)
                 rowBtn.quest = q
                 rowBtn:SetScript("OnMouseUp", function(self, button)
                     if button == "RightButton" then
@@ -693,8 +694,6 @@ local function BuildJournalPage()
                 book:SetTexture("Interface\\Icons\\INV_Misc_Book_09")
                 if q.done then
                     book:SetVertexColor(0.4, 1, 0.4)
-                else
-                    book:SetVertexColor(1, 0.35, 0.35)
                 end
 
                 local titleFS2 = rowBtn:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -709,11 +708,14 @@ local function BuildJournalPage()
 
                 local rewardIcon = rowBtn:CreateTexture(nil, "ARTWORK")
                 rewardIcon:SetSize(16, 16)
-                rewardIcon:SetPoint("TOPRIGHT", rowBtn, "TOPRIGHT", 0, -6)
-                rewardIcon:SetTexture(CR.LOGO_TEXTURE)
+                rewardIcon:SetPoint("RIGHT", scroll, "RIGHT", -24, 0)
+                rewardIcon:SetPoint("TOP", rowBtn, "TOP", 0, -6)
+                rewardIcon:SetTexture("Interface\\Icons\\Achievement_Reputation_01")
 
                 local rewardFS = rowBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-                rewardFS:SetPoint("TOPRIGHT", rowBtn, "TOPRIGHT", -20, -7)
+                rewardFS:SetPoint("RIGHT", rewardIcon, "LEFT", -4, 0)
+                rewardFS:SetPoint("TOP", rowBtn, "TOP", 0, -7)
+                rewardFS:SetJustifyH("RIGHT")
                 rewardFS:SetText(format("+%d", q.reward))
                 rewardFS:SetTextColor(0.53, 0.75, 0.94)
 
@@ -793,7 +795,7 @@ local function BuildQuestPage()
     local rewardIcon = page:CreateTexture(nil, "ARTWORK")
     rewardIcon:SetSize(16, 16)
     rewardIcon:SetPoint("LEFT", rewardValue, "RIGHT", 6, 0)
-    rewardIcon:SetTexture(CR.LOGO_TEXTURE)
+    rewardIcon:SetTexture("Interface\\Icons\\Achievement_Reputation_01")
 
     local editBtn = CreateFrame("Button", "CustomRepsQuestEditButton", page, "UIPanelButtonTemplate")
     editBtn:SetSize(80, 22)
