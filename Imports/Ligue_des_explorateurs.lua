@@ -22,7 +22,7 @@
 
 CustomRepsImports = CustomRepsImports or {}
 table.insert(CustomRepsImports, [[
-Nom: La Ligue des Explorateurs (test)
+Nom: La Ligue des Explorateurs
 Valeur: 3000
 Description:
 La Ligue des explorateurs est une organisation civile dédiée initialement à la recherche des origines de la race Naine. Explorant tous les recoins d'Azeroth à la recherche d'artefacts sur leur passé, ils ont amassé une des plus grandes bases d'informations sur l'Histoire, les peuples et les cultures d'Azeroth. Menés par Brann Barbe-de-bronze, ces archéologues portent la tâche de réunir autant d'informations que possibles sur le monde dans l'espoir de trouver des indices que les Titans auraient laissé pour guider leur progéniture dans le droit chemin.
