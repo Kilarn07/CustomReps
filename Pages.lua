@@ -700,10 +700,9 @@ local function BuildJournalPage()
                 titleFS2:SetPoint("TOPLEFT", rowBtn, "TOPLEFT", 22, -5)
                 titleFS2:SetPoint("RIGHT", rowBtn, "RIGHT", -64, 0)
                 titleFS2:SetJustifyH("LEFT")
+                titleFS2:SetText(q.title)
                 if q.done then
-                    titleFS2:SetText("|cff33ff33[terminée]|r " .. q.title)
-                else
-                    titleFS2:SetText(q.title)
+                    titleFS2:SetTextColor(0.2, 1, 0.2)
                 end
 
                 local rewardIcon = rowBtn:CreateTexture(nil, "ARTWORK")
@@ -825,9 +824,11 @@ local function BuildQuestPage()
         questTitle:SetText(quest.title)
 
         if quest.done then
-            statusValue:SetText("|cff33ff33Terminée|r")
+            statusValue:SetText("Terminée")
+            statusValue:SetTextColor(0.2, 1, 0.2)
         else
-            statusValue:SetText("en cours")
+            statusValue:SetText("En cours")
+            statusValue:SetTextColor(1, 0.6, 0.15)
         end
         descValue:SetText(quest.desc or "-")
         condValue:SetText(quest.success or "-")
