@@ -314,9 +314,9 @@ function CR.BuildMainWindow()
         db.y = mainFrame:GetBottom()
     end)
 
-    local title = header:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    title:SetPoint("LEFT", header, "LEFT", 14, 0)
-    title:SetText("CustomRep")
+    local title = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    title:SetPoint("CENTER", header, "CENTER", 0, 0)
+    title:SetText("CUSTOMREP")
 
     local close = CreateFrame("Button", nil, header, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", header, "TOPRIGHT", -2, -2)
@@ -337,9 +337,14 @@ function CR.BuildMainWindow()
     leftPane:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 12, paneTop)
     leftPane:SetPoint("BOTTOMRIGHT", mainFrame, "BOTTOMLEFT", width / 2 - 8, 12)
 
+    local listTitle = leftPane:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    listTitle:SetPoint("TOPLEFT", leftPane, "TOPLEFT", 4, -2)
+    listTitle:SetJustifyH("LEFT")
+    listTitle:SetText("Liste des réputations")
+
     local listScroll = CreateFrame("ScrollFrame", "CustomRepsListScroll", leftPane, "UIPanelScrollFrameTemplate")
     CR.listScroll = listScroll
-    listScroll:SetPoint("TOPLEFT", leftPane, "TOPLEFT", 6, -6)
+    listScroll:SetPoint("TOPLEFT", leftPane, "TOPLEFT", 6, -26)
     listScroll:SetPoint("BOTTOMRIGHT", leftPane, "BOTTOMRIGHT", -8, 6)
 
     local listContent = CreateFrame("Frame", "CustomRepsListContent", listScroll)
