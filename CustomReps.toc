@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Réputations Perso
+## Title: CustomRep
 ## Notes: Suivi de réputations personnalisées pour le jeu de rôle. Ajoutez des points à la main, avec les barres de réputation de WoW.
 ## Author: Vous
 ## Version: 2.0.0

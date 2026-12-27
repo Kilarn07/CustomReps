@@ -254,16 +254,16 @@ local function BuildCreatePage()
     saveBtn:SetScript("OnClick", function()
         local name = strtrim(nameBox:GetText())
         if name == "" then
-            print("|cffff3333Réputations perso :|r le nom de la réputation est requis.")
+            print("|cffff3333CustomRep :|r le nom de la réputation est requis.")
             return
         end
         local tier = CR.GetTierByName(dropdown:GetSelected())
         if CR.CreateRep(name, tier and tier.min or 0, descBox.editBox:GetText()) then
             CR.RefreshList()
-            print(format("|cff33ff33Réputations perso :|r « %s » créée (départ : %s).", name, dropdown:GetSelected()))
+            print(format("|cff33ff33CustomRep :|r « %s » créée (départ : %s).", name, dropdown:GetSelected()))
             CR.ShowPage("rep", name)
         else
-            print("|cffff3333Réputations perso :|r nom vide ou déjà utilisé.")
+            print("|cffff3333CustomRep :|r nom vide ou déjà utilisé.")
         end
     end)
 
@@ -297,15 +297,15 @@ local function BuildImportPage()
     confirmBtn:SetText("Importer")
     confirmBtn:SetScript("OnClick", function()
         if not selected then
-            print("|cffff3333Réputations perso :|r sélectionnez d'abord une réputation dans la liste.")
+            print("|cffff3333CustomRep :|r sélectionnez d'abord une réputation dans la liste.")
             return
         end
         if CR.ApplyImport(selected) then
             CR.RefreshList()
-            print(format("|cff33ff33Réputations perso :|r réputation « %s » importée avec %d quête(s).", selected.name, #selected.quests))
+            print(format("|cff33ff33CustomRep :|r réputation « %s » importée avec %d quête(s).", selected.name, #selected.quests))
             CR.ShowPage("rep", selected.name)
         else
-            print("|cffff3333Réputations perso :|r réputation déjà existante.")
+            print("|cffff3333CustomRep :|r réputation déjà existante.")
         end
     end)
 
@@ -528,12 +528,12 @@ local function BuildRepEditPage()
         end
         local newName = strtrim(nameBox:GetText())
         if newName == "" then
-            print("|cffff3333Réputations perso :|r le nom de la réputation est requis.")
+            print("|cffff3333CustomRep :|r le nom de la réputation est requis.")
             return
         end
         if newName ~= currentRep then
             if db.reputations[newName] then
-                print("|cffff3333Réputations perso :|r une réputation porte déjà ce nom.")
+                print("|cffff3333CustomRep :|r une réputation porte déjà ce nom.")
                 return
             end
             db.reputations[newName] = data
@@ -553,13 +553,13 @@ local function BuildRepEditPage()
         end
         local value = tonumber(valueBox:GetText())
         if not value then
-            print("|cffff3333Réputations perso :|r la valeur actuelle doit être une valeur numérique.")
+            print("|cffff3333CustomRep :|r la valeur actuelle doit être une valeur numérique.")
             return
         end
         data.value = math.max(CR.MIN_VALUE, math.min(CR.MAX_VALUE, math.floor(value)))
         data.desc = descBox.editBox:GetText()
         CR.RefreshList()
-        print("|cff33ff33Réputations perso :|r réputation « " .. currentRep .. " » mise à jour.")
+        print("|cff33ff33CustomRep :|r réputation « " .. currentRep .. " » mise à jour.")
         CR.ShowPage("rep", currentRep)
     end)
 
@@ -912,15 +912,15 @@ local function BuildQuestEditPage()
         local titleText = strtrim(titleBox:GetText())
         local reward = tonumber(rewardBox:GetText())
         if titleText == "" then
-            print("|cffff3333Réputations perso :|r le titre de la quête est requis.")
+            print("|cffff3333CustomRep :|r le titre de la quête est requis.")
             return
         end
         if not reward then
-            print("|cffff3333Réputations perso :|r la récompense doit être une valeur numérique.")
+            print("|cffff3333CustomRep :|r la récompense doit être une valeur numérique.")
             return
         end
         if not rep or not db.reputations[rep] then
-            print("|cffff3333Réputations perso :|r réputation concernée inconnue.")
+            print("|cffff3333CustomRep :|r réputation concernée inconnue.")
             return
         end
         reward = math.floor(reward)
@@ -929,7 +929,7 @@ local function BuildQuestEditPage()
             quest.desc = descBox.editBox:GetText()
             quest.success = condBox.editBox:GetText()
             quest.reward = reward
-            print("|cff33ff33Réputations perso :|r quête « " .. titleText .. " » mise à jour.")
+            print("|cff33ff33CustomRep :|r quête « " .. titleText .. " » mise à jour.")
             CR.ShowPage("quest", quest)
         else
             table.insert(db.quests, {
@@ -940,7 +940,7 @@ local function BuildQuestEditPage()
                 reward = reward,
                 done = false,
             })
-            print("|cff33ff33Réputations perso :|r quête « " .. titleText .. " » créée (+" .. reward .. " points).")
+            print("|cff33ff33CustomRep :|r quête « " .. titleText .. " » créée (+" .. reward .. " points).")
             CR.RefreshList()
             CR.ShowPage("journal", rep)
         end

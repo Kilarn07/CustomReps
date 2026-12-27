@@ -2,7 +2,7 @@
   <img src="docs/logo.png" alt="CustomRep" width="720"/>
 </p>
 
-# CustomReps — Réputations Perso
+# CustomRep
 
 Addon WoW (Mainline 12.x) de gestion de **réputations personnalisées** : 
 - Créer une réputation de votre choix (une faction qui existe en jeu mais qui n'a pas de réputation, une faction de votre invention, une guilde, un PNJ...)

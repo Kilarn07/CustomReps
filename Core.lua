@@ -37,7 +37,7 @@ end
 function CR.SafeCall(fn)
     local ok, err = pcall(fn)
     if not ok then
-        print("|cffff3333Réputations perso :|r erreur d'affichage : " .. tostring(err))
+        print("|cffff3333CustomRep :|r erreur d'affichage : " .. tostring(err))
     end
 end
 
@@ -251,7 +251,7 @@ function CR.CompleteQuest(quest)
     quest.done = true
     CR.AddPoints(quest.rep, quest.reward)
     CR.RefreshList()
-    print(format("|cff33ff33Réputations perso :|r quête « %s » terminée ! |cff33ff33+%d|r points de réputation « %s ».", quest.title, quest.reward, quest.rep))
+    print(format("|cff33ff33CustomRep :|r quête « %s » terminée ! |cff33ff33+%d|r points de réputation « %s ».", quest.title, quest.reward, quest.rep))
     if CR.currentPage and CR.currentPage.name == "quest" then
         CR.RefreshPage()
     end
@@ -334,7 +334,7 @@ StaticPopupDialogs["CUSTREP_QUEST_REMOVE"] = {
 }
 
 local function PrintHelp()
-    print("|cff33ff33Réputations perso|r — commandes :")
+    print("|cff33ff33CustomRep|r — commandes :")
     print("  |cffffff33/crep|r — afficher/masquer la fenêtre principale")
     print("  |cffffff33/crep add <nom>|r — créer une réputation")
     print("  |cffffff33/crep remove <nom>|r — supprimer une réputation")
@@ -360,21 +360,21 @@ SlashCmdList.CUSTOMREPS = function(msg)
         local name = strtrim(rest)
         if name ~= "" and CR.CreateRep(name) then
             CR.RefreshList()
-            print("|cff33ff33Réputations perso :|r « " .. name .. " » créée (départ : Neutre).")
+            print("|cff33ff33CustomRep :|r « " .. name .. " » créée (départ : Neutre).")
         else
-            print("|cffff3333Réputations perso :|r nom vide ou déjà utilisé.")
+            print("|cffff3333CustomRep :|r nom vide ou déjà utilisé.")
         end
     elseif command == "remove" then
         local name = strtrim(rest)
         if name ~= "" and db.reputations[name] then
             CR.ConfirmRemoveRep(name)
         else
-            print("|cffff3333Réputations perso :|r réputation inconnue.")
+            print("|cffff3333CustomRep :|r réputation inconnue.")
         end
     elseif command == "list" then
         local names = CR.GetSortedNames()
         if #names == 0 then
-            print("|cff33ff33Réputations perso :|r aucune réputation enregistrée.")
+            print("|cff33ff33CustomRep :|r aucune réputation enregistrée.")
         end
         for _, name in ipairs(names) do
             local rep = db.reputations[name]
@@ -413,6 +413,6 @@ eventFrame:SetScript("OnEvent", function(self, event, arg1)
             CR.RefreshList()
         end)
     elseif event == "PLAYER_LOGIN" then
-        print("|cff33ff33Réputations perso|r chargé pour " .. CR.GetCharacterKey() .. ". /crep pour ouvrir, /crep help pour l'aide.")
+        print("|cff33ff33CustomRep|r chargé pour " .. CR.GetCharacterKey() .. ". /crep pour ouvrir, /crep help pour l'aide.")
     end
 end)
