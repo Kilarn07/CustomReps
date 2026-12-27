@@ -46,8 +46,12 @@ local function NewPage(pageName, backTarget)
     page:SetAllPoints(CR.rightPane)
 
     if backTarget then
-        local back = CreateFrame("Button", frameName .. "BackButton", page, "UIPanelCloseButton")
-        back:SetPoint("TOPRIGHT", page, "TOPRIGHT", -40, -2)
+        local back = CreateFrame("Button", frameName .. "BackButton", page)
+        back:SetSize(30, 30)
+        back:SetPoint("TOPRIGHT", page, "TOPRIGHT", -22, -2)
+        back:SetNormalTexture("Interface\\Buttons\\UI-SpellbookIcon-PrevPage")
+        back:SetPushedTexture("Interface\\Buttons\\UI-SpellbookIcon-PrevPage")
+        back:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight")
         back:SetScript("OnClick", function()
             if type(backTarget) == "function" then
                 backTarget()
@@ -222,7 +226,7 @@ end
 local function BuildCreatePage()
     local page = NewPage("create", "home")
 
-    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -16)
     title:SetText("Nouvelle réputation")
 
@@ -279,7 +283,7 @@ local function BuildImportPage()
     local widgets = {}
     local selected
 
-    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -16)
     title:SetText("Importer une réputation")
 
@@ -471,7 +475,7 @@ local function BuildRepEditPage()
         end
     end)
 
-    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -16)
     title:SetText("Editer la réputation")
 
@@ -574,12 +578,12 @@ local function BuildJournalPage()
     local page = NewPage("journal", "home")
     local widgets = {}
 
-    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -16)
     title:SetText("Journal de quêtes")
 
     local repFS = page:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    repFS:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -36)
+    repFS:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -44)
     repFS:SetJustifyH("LEFT")
 
     local scroll = CreateFrame("ScrollFrame", "CustomRepsJournalScroll", page, "UIPanelScrollFrameTemplate")
@@ -732,7 +736,7 @@ local function BuildQuestPage()
 
     local repTitle = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     repTitle:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -16)
-    repTitle:SetPoint("RIGHT", page, "RIGHT", -40, 0)
+    repTitle:SetPoint("RIGHT", page, "RIGHT", -60, 0)
     repTitle:SetJustifyH("LEFT")
 
     local questTitle = page:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -842,7 +846,7 @@ local function BuildQuestEditPage()
         end
     end)
 
-    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -16)
 
     AddLabel(page, "Titre :", 16, -44)
