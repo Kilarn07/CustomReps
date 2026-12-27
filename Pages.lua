@@ -436,6 +436,16 @@ local function BuildRepPage()
         end
     end)
 
+    local deleteBtn = CreateFrame("Button", "CustomRepsRepDeleteButton", page, "UIPanelButtonTemplate")
+    deleteBtn:SetSize(110, 22)
+    deleteBtn:SetPoint("LEFT", editBtn, "RIGHT", 10, 0)
+    deleteBtn:SetText("Supprimer")
+    deleteBtn:SetScript("OnClick", function()
+        if CR.currentPage and CR.currentPage.arg then
+            CR.ConfirmRemoveRep(CR.currentPage.arg)
+        end
+    end)
+
     page.prepare = function(rep)
         local data = rep and db.reputations[rep]
         if not data then
@@ -509,11 +519,6 @@ local function BuildRepEditPage()
     saveBtn:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 16, 40)
     saveBtn:SetText("Enregistrer")
 
-    local deleteBtn = CreateFrame("Button", "CustomRepsRepDeleteButton", page, "UIPanelButtonTemplate")
-    deleteBtn:SetSize(110, 22)
-    deleteBtn:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 16, 14)
-    deleteBtn:SetText("Supprimer")
-
     page.prepare = function(rep)
         local data = rep and db.reputations[rep]
         if not data then
@@ -567,12 +572,6 @@ local function BuildRepEditPage()
         CR.RefreshList()
         print("|cff33ff33CustomRep :|r réputation « " .. currentRep .. " » mise à jour.")
         CR.ShowPage("rep", currentRep)
-    end)
-
-    deleteBtn:SetScript("OnClick", function()
-        if page.currentRep then
-            CR.ConfirmRemoveRep(page.currentRep)
-        end
     end)
 end
 
