@@ -45,16 +45,18 @@ local function NewPage(pageName, backTarget)
     local page = CreateFrame("Frame", frameName, CR.rightPane)
     page:SetAllPoints(CR.rightPane)
 
-    local back = CreateFrame("Button", frameName .. "BackButton", page, "UIPanelCloseButton")
-    back:SetPoint("TOPRIGHT", page, "TOPRIGHT", -2, -2)
-    back:SetScript("OnClick", function()
-        if type(backTarget) == "function" then
-            backTarget()
-        else
-            CR.ShowPage(backTarget or "home")
-        end
-    end)
-    page.backButton = back
+    if backTarget then
+        local back = CreateFrame("Button", frameName .. "BackButton", page, "UIPanelCloseButton")
+        back:SetPoint("TOPRIGHT", page, "TOPRIGHT", -2, -2)
+        back:SetScript("OnClick", function()
+            if type(backTarget) == "function" then
+                backTarget()
+            else
+                CR.ShowPage(backTarget)
+            end
+        end)
+        page.backButton = back
+    end
 
     page:Hide()
     pages[pageName] = page
@@ -484,10 +486,12 @@ local function BuildRepEditPage()
     local descBox = BuildMultiLineEditBox(page, 340, 84, "CustomRepsRepDescBox")
     descBox:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -112)
 
-    AddLabel(page, "Valeur actuelle :", 16, -210)
+    local valueLabel = AddLabel(page, "Valeur actuelle :", 16, -210)
+    valueLabel:ClearAllPoints()
+    valueLabel:SetPoint("TOPLEFT", descBox, "BOTTOMLEFT", 0, -20)
     local valueBox = CreateFrame("EditBox", "CustomRepsRepValueBox", page, "InputBoxTemplate")
     valueBox:SetSize(80, 22)
-    valueBox:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -228)
+    valueBox:SetPoint("TOPLEFT", valueLabel, "BOTTOMLEFT", 0, -6)
     valueBox:SetAutoFocus(false)
     valueBox:SetMaxLetters(9)
     valueBox:SetNumeric(true)
@@ -726,15 +730,53 @@ local function BuildQuestPage()
         end
     end)
 
-    local titleFS = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    titleFS:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -16)
-    titleFS:SetPoint("RIGHT", page, "RIGHT", -40, 0)
-    titleFS:SetJustifyH("LEFT")
+    local repTitle = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    repTitle:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -16)
+    repTitle:SetPoint("RIGHT", page, "RIGHT", -40, 0)
+    repTitle:SetJustifyH("LEFT")
 
-    local bodyFS = page:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    bodyFS:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -48)
-    bodyFS:SetPoint("RIGHT", page, "RIGHT", -40, 0)
-    bodyFS:SetJustifyH("LEFT")
+    local questTitle = page:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    questTitle:SetPoint("TOPLEFT", repTitle, "BOTTOMLEFT", 0, -6)
+    questTitle:SetPoint("RIGHT", page, "RIGHT", -40, 0)
+    questTitle:SetJustifyH("LEFT")
+
+    local statusLabel = page:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    statusLabel:SetPoint("TOPLEFT", questTitle, "BOTTOMLEFT", 0, -20)
+    statusLabel:SetJustifyH("LEFT")
+    statusLabel:SetText("Statut :")
+
+    local statusValue = page:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    statusValue:SetPoint("LEFT", statusLabel, "RIGHT", 6, 0)
+    statusValue:SetJustifyH("LEFT")
+
+    local descLabel = page:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    descLabel:SetPoint("TOPLEFT", statusLabel, "BOTTOMLEFT", 0, -20)
+    descLabel:SetJustifyH("LEFT")
+    descLabel:SetText("Description :")
+
+    local descValue = page:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    descValue:SetPoint("TOPLEFT", descLabel, "BOTTOMLEFT", 0, -6)
+    descValue:SetPoint("RIGHT", page, "RIGHT", -40, 0)
+    descValue:SetJustifyH("LEFT")
+
+    local condLabel = page:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    condLabel:SetPoint("TOPLEFT", descValue, "BOTTOMLEFT", 0, -20)
+    condLabel:SetJustifyH("LEFT")
+    condLabel:SetText("Conditions de succès :")
+
+    local condValue = page:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    condValue:SetPoint("TOPLEFT", condLabel, "BOTTOMLEFT", 0, -6)
+    condValue:SetPoint("RIGHT", page, "RIGHT", -40, 0)
+    condValue:SetJustifyH("LEFT")
+
+    local rewardLabel = page:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    rewardLabel:SetPoint("TOPLEFT", condValue, "BOTTOMLEFT", 0, -20)
+    rewardLabel:SetJustifyH("LEFT")
+    rewardLabel:SetText("Récompense :")
+
+    local rewardValue = page:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    rewardValue:SetPoint("LEFT", rewardLabel, "RIGHT", 6, 0)
+    rewardValue:SetJustifyH("LEFT")
 
     local editBtn = CreateFrame("Button", "CustomRepsQuestEditButton", page, "UIPanelButtonTemplate")
     editBtn:SetSize(80, 22)
@@ -760,26 +802,17 @@ local function BuildQuestPage()
         if not quest then
             return
         end
-        titleFS:SetText(quest.title)
+        repTitle:SetText(quest.rep)
+        questTitle:SetText(quest.title)
 
-        local lines = {}
-        local function add(text)
-            table.insert(lines, text)
-        end
-        add(format("Réputation concernée : %s", quest.rep))
-        add(format("Récompense : +%d points de réputation", quest.reward))
         if quest.done then
-            add("Statut : |cff33ff33Terminée|r")
+            statusValue:SetText("|cff33ff33Terminée|r")
         else
-            add("Statut : en cours")
+            statusValue:SetText("en cours")
         end
-        add(" ")
-        add("Description :")
-        add(quest.desc or "-")
-        add(" ")
-        add("Conditions de succès :")
-        add(quest.success or "-")
-        bodyFS:SetText(table.concat(lines, "\n"))
+        descValue:SetText(quest.desc or "-")
+        condValue:SetText(quest.success or "-")
+        rewardValue:SetText(format("+%d points de réputation", quest.reward))
 
         doneBtn:SetShown(not quest.done)
     end
