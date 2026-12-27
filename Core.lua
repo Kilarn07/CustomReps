@@ -321,7 +321,7 @@ StaticPopupDialogs["CUSTREP_QUEST_REMOVE"] = {
             end
         end
         CR.RefreshList()
-        if CR.currentPage and CR.currentPage.name == "questedit" then
+        if CR.currentPage and CR.currentPage.name == "quest" then
             CR.ShowPage("journal", CR.currentPage.arg and CR.currentPage.arg.rep)
         else
             CR.RefreshPage()

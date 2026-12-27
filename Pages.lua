@@ -235,17 +235,21 @@ local function BuildCreatePage()
     nameBox:SetAutoFocus(false)
     nameBox:SetMaxLetters(40)
 
-    AddLabel(page, "Description :", 16, -96)
+    local descLabel = AddLabel(page, "Description :", 16, -96)
+    descLabel:ClearAllPoints()
+    descLabel:SetPoint("TOPLEFT", nameBox, "BOTTOMLEFT", 0, -16)
     local descBox = BuildMultiLineEditBox(page, 340, 84, "CustomRepsCreateDescBox")
-    descBox:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -112)
+    descBox:SetPoint("TOPLEFT", descLabel, "BOTTOMLEFT", 0, -6)
 
-    AddLabel(page, "Palier de départ :", 16, -210)
+    local tierLabel = AddLabel(page, "Palier de départ :", 16, -210)
+    tierLabel:ClearAllPoints()
+    tierLabel:SetPoint("TOPLEFT", descBox, "BOTTOMLEFT", 0, -16)
     local tierNames = {}
     for _, tier in ipairs(CR.STANDINGS) do
         table.insert(tierNames, tier.name)
     end
     local dropdown = BuildDropdown(page, 200, tierNames, "Neutre", "CustomRepsCreateTierDropdown")
-    dropdown:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -228)
+    dropdown:SetPoint("TOPLEFT", tierLabel, "BOTTOMLEFT", 0, -6)
 
     local saveBtn = CreateFrame("Button", "CustomRepsCreateSaveButton", page, "UIPanelButtonTemplate")
     saveBtn:SetSize(180, 26)
@@ -484,13 +488,15 @@ local function BuildRepEditPage()
     nameBox:SetAutoFocus(false)
     nameBox:SetMaxLetters(40)
 
-    AddLabel(page, "Description :", 16, -96)
+    local descLabel = AddLabel(page, "Description :", 16, -96)
+    descLabel:ClearAllPoints()
+    descLabel:SetPoint("TOPLEFT", nameBox, "BOTTOMLEFT", 0, -16)
     local descBox = BuildMultiLineEditBox(page, 340, 84, "CustomRepsRepDescBox")
-    descBox:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -112)
+    descBox:SetPoint("TOPLEFT", descLabel, "BOTTOMLEFT", 0, -6)
 
     local valueLabel = AddLabel(page, "Valeur actuelle :", 16, -210)
     valueLabel:ClearAllPoints()
-    valueLabel:SetPoint("TOPLEFT", descBox, "BOTTOMLEFT", 0, -20)
+    valueLabel:SetPoint("TOPLEFT", descBox, "BOTTOMLEFT", 0, -16)
     local valueBox = CreateFrame("EditBox", "CustomRepsRepValueBox", page, "InputBoxTemplate")
     valueBox:SetSize(80, 22)
     valueBox:SetPoint("TOPLEFT", valueLabel, "BOTTOMLEFT", 0, -6)
@@ -806,9 +812,19 @@ local function BuildQuestPage()
         end
     end)
 
+    local deleteBtn = CreateFrame("Button", "CustomRepsQuestDeleteButton", page, "UIPanelButtonTemplate")
+    deleteBtn:SetSize(110, 22)
+    deleteBtn:SetPoint("LEFT", editBtn, "RIGHT", 10, 0)
+    deleteBtn:SetText("Supprimer")
+    deleteBtn:SetScript("OnClick", function()
+        if CR.currentPage and CR.currentPage.arg then
+            StaticPopup_Show("CUSTREP_QUEST_REMOVE", CR.currentPage.arg.title, nil, CR.currentPage.arg)
+        end
+    end)
+
     local doneBtn = CreateFrame("Button", "CustomRepsQuestDoneButton", page, "UIPanelButtonTemplate")
     doneBtn:SetSize(140, 22)
-    doneBtn:SetPoint("LEFT", editBtn, "RIGHT", 10, 0)
+    doneBtn:SetPoint("LEFT", deleteBtn, "RIGHT", 10, 0)
     doneBtn:SetText("Quête terminée")
     doneBtn:SetScript("OnClick", function()
         if CR.currentPage and CR.currentPage.arg then
@@ -862,18 +878,24 @@ local function BuildQuestEditPage()
     titleBox:SetAutoFocus(false)
     titleBox:SetMaxLetters(60)
 
-    AddLabel(page, "Description :", 16, -96)
+    local descLabel = AddLabel(page, "Description :", 16, -96)
+    descLabel:ClearAllPoints()
+    descLabel:SetPoint("TOPLEFT", titleBox, "BOTTOMLEFT", 0, -16)
     local descBox = BuildMultiLineEditBox(page, 340, 84, "CustomRepsQuestDescBox")
-    descBox:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -112)
+    descBox:SetPoint("TOPLEFT", descLabel, "BOTTOMLEFT", 0, -6)
 
-    AddLabel(page, "Conditions de succès :", 16, -210)
+    local condLabel = AddLabel(page, "Conditions de succès :", 16, -210)
+    condLabel:ClearAllPoints()
+    condLabel:SetPoint("TOPLEFT", descBox, "BOTTOMLEFT", 0, -16)
     local condBox = BuildMultiLineEditBox(page, 340, 56, "CustomRepsQuestCondBox")
-    condBox:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -226)
+    condBox:SetPoint("TOPLEFT", condLabel, "BOTTOMLEFT", 0, -6)
 
-    AddLabel(page, "Récompense (points) :", 16, -296)
+    local rewardLabel = AddLabel(page, "Récompense (points) :", 16, -296)
+    rewardLabel:ClearAllPoints()
+    rewardLabel:SetPoint("TOPLEFT", condBox, "BOTTOMLEFT", 0, -16)
     local rewardBox = CreateFrame("EditBox", "CustomRepsQuestRewardBox", page, "InputBoxTemplate")
     rewardBox:SetSize(80, 22)
-    rewardBox:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -314)
+    rewardBox:SetPoint("TOPLEFT", rewardLabel, "BOTTOMLEFT", 0, -6)
     rewardBox:SetAutoFocus(false)
     rewardBox:SetMaxLetters(9)
     rewardBox:SetNumeric(true)
@@ -883,17 +905,11 @@ local function BuildQuestEditPage()
     saveBtn:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 16, 40)
     saveBtn:SetText("Enregistrer")
 
-    local deleteBtn = CreateFrame("Button", "CustomRepsQuestDeleteButton", page, "UIPanelButtonTemplate")
-    deleteBtn:SetSize(110, 22)
-    deleteBtn:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 16, 14)
-    deleteBtn:SetText("Supprimer")
-
     page.prepare = function(arg)
         local quest = arg and arg.quest
         page.currentQuest = quest or false
         page.currentRep = (arg and arg.rep) or false
         title:SetText(quest and "Editer la quête" or "Nouvelle quête")
-        deleteBtn:SetShown(quest ~= nil)
         titleBox:SetText(quest and quest.title or "")
         descBox.editBox:SetText(quest and (quest.desc or "") or "")
         condBox.editBox:SetText(quest and (quest.success or "") or "")
@@ -943,12 +959,6 @@ local function BuildQuestEditPage()
             print("|cff33ff33CustomRep :|r quête « " .. titleText .. " » créée (+" .. reward .. " points).")
             CR.RefreshList()
             CR.ShowPage("journal", rep)
-        end
-    end)
-
-    deleteBtn:SetScript("OnClick", function()
-        if page.currentQuest and page.currentQuest ~= false then
-            StaticPopup_Show("CUSTREP_QUEST_REMOVE", page.currentQuest.title, nil, page.currentQuest)
         end
     end)
 end
