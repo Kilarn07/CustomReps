@@ -9,6 +9,7 @@ CR.MIN_VALUE = -42000
 CR.MAX_VALUE = 42000
 CR.BAR_TEXTURE = "Interface\\TargetingFrame\\UI-StatusBar"
 CR.LOGO_TEXTURE = "Interface\\AddOns\\CustomReps\\Media\\Logo"
+CR.LOGO_TEXTURE_HOME = "Interface\\AddOns\\CustomReps\\Media\\Logo_Accueil"
 CR.LOGOMINIMAP_TEXTURE = "Interface\\AddOns\\CustomReps\\Media\\Logo_low_pixel_bg"
 CR.ROW_HEIGHT = 40
 CR.ROW_SPACING = 8
@@ -266,13 +267,13 @@ function CR.ConfirmRemoveRep(name)
     end
 end
 
-function CR.BuildLogo(parent, size)
+function CR.BuildLogo(parent, width, height, texture)
     local logo = CreateFrame("Frame", nil, parent)
-    logo:SetSize(size, size)
+    logo:SetSize(width, height)
 
     local tex = logo:CreateTexture(nil, "ARTWORK")
     tex:SetAllPoints(logo)
-    tex:SetTexture(CR.LOGO_TEXTURE)
+    tex:SetTexture(texture or CR.LOGO_TEXTURE)
 
     return logo
 end

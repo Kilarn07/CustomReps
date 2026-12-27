@@ -193,11 +193,11 @@ local function BuildHomePage()
     local page = NewPage("home", nil)
     page.prepare = nil
 
-    local logo = CR.BuildLogo(page, 96)
-    logo:SetPoint("TOP", page, "TOP", 0, -30)
+    local logo = CR.BuildLogo(page, 260, 171, CR.LOGO_TEXTURE_HOME)
+    logo:SetPoint("TOP", page, "TOP", 0, -24)
 
     local welcome = page:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    welcome:SetPoint("TOPLEFT", page, "TOPLEFT", 24, -150)
+    welcome:SetPoint("TOPLEFT", page, "TOPLEFT", 24, -220)
     welcome:SetPoint("RIGHT", page, "RIGHT", -24, 0)
     welcome:SetJustifyH("CENTER")
     welcome:SetText("Bienvenue dans CustomRep !\n\nCréez vos propres réputations, assignez leurs des quêtes et suivez votre progression RP ! Vous pouvez aussi importer des réputations préconstruites pour commencer de nouvelles aventures !\n\nLe volet de gauche est votre liste actuelle de réputations. Le volet de droite est interactif selon vos actions. Naviguer dans CustomRep pour découvrir toutes ses fonctionnalités !")

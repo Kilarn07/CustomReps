@@ -53,6 +53,7 @@ Addon WoW (WoW Forever, interface 16001) de gestion de **réputations personnali
    │   └── Egide.lua
    └── Media/
        ├── Logo
+       ├── Logo_Accueil.tga
        └── Logo_low_pixel_bg
    ```
 2. Relancez le jeu ou tapez `/reload`.
