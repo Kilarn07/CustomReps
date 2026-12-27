@@ -274,11 +274,25 @@ function CR.BuildMainWindow()
     mainFrame:SetSize(width, height)
     mainFrame:SetPoint("CENTER")
     mainFrame:SetFrameStrata("DIALOG")
+    if mainFrame.SetBackdrop then
+        mainFrame:SetBackdrop({
+            bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+            tile = true,
+            tileSize = 16,
+            edgeSize = 16,
+            insets = { left = 3, right = 3, top = 3, bottom = 3 },
+        })
+        mainFrame:SetBackdropColor(0, 0, 0, 0.85)
+        mainFrame:SetBackdropBorderColor(0.8, 0.65, 0, 1)
+    end
     mainFrame:SetClampedToScreen(true)
     mainFrame:SetMovable(true)
     mainFrame:EnableMouse(true)
     mainFrame:RegisterForDrag("LeftButton")
-    mainFrame:SetScript("OnDragStart", mainFrame.StartMoving)
+    mainFrame:SetScript("OnDragStart", function(self)
+        self:StartMoving()
+    end)
     mainFrame:SetScript("OnDragStop", function(self)
         self:StopMovingOrSizing()
         db.x = self:GetLeft()
@@ -291,7 +305,9 @@ function CR.BuildMainWindow()
     header:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", 0, 0)
     header:EnableMouse(true)
     header:RegisterForDrag("LeftButton")
-    header:SetScript("OnDragStart", mainFrame.StartMoving)
+    header:SetScript("OnDragStart", function()
+        mainFrame:StartMoving()
+    end)
     header:SetScript("OnDragStop", function()
         mainFrame:StopMovingOrSizing()
         db.x = mainFrame:GetLeft()
