@@ -47,7 +47,7 @@ local function NewPage(pageName, backTarget)
 
     if backTarget then
         local back = CreateFrame("Button", frameName .. "BackButton", page, "UIPanelCloseButton")
-        back:SetPoint("TOPRIGHT", page, "TOPRIGHT", -2, -2)
+        back:SetPoint("TOPRIGHT", page, "TOPRIGHT", -40, -2)
         back:SetScript("OnClick", function()
             if type(backTarget) == "function" then
                 backTarget()

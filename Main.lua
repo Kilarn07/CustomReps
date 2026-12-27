@@ -299,38 +299,19 @@ function CR.BuildMainWindow()
         db.y = self:GetBottom()
     end)
 
-    local header = CreateFrame("Frame", "CustomRepsHeader", mainFrame)
-    header:SetHeight(CR.HEADER_HEIGHT)
-    header:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 0, 0)
-    header:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", 0, 0)
-    header:EnableMouse(true)
-    header:RegisterForDrag("LeftButton")
-    header:SetScript("OnDragStart", function()
-        mainFrame:StartMoving()
-    end)
-    header:SetScript("OnDragStop", function()
-        mainFrame:StopMovingOrSizing()
-        db.x = mainFrame:GetLeft()
-        db.y = mainFrame:GetBottom()
-    end)
-
-    local title = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    title:SetPoint("CENTER", header, "CENTER", 0, 0)
-    title:SetText("CUSTOMREP")
-
-    local close = CreateFrame("Button", nil, header, "UIPanelCloseButton")
-    close:SetPoint("TOPRIGHT", header, "TOPRIGHT", -2, -2)
+    local close = CreateFrame("Button", "CustomRepsCloseButton", mainFrame, "UIPanelCloseButton")
+    close:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -2, -2)
     close:SetScript("OnClick", function()
         CR.HideWindow()
     end)
 
     local separator = mainFrame:CreateTexture(nil, "ARTWORK")
     separator:SetWidth(2)
-    separator:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", width / 2, -CR.HEADER_HEIGHT)
+    separator:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", width / 2, -12)
     separator:SetPoint("BOTTOMLEFT", mainFrame, "BOTTOMLEFT", width / 2, 10)
     CR.SetTextureColor(separator, 1, 0.82, 0, 0.35)
 
-    local paneTop = -CR.HEADER_HEIGHT - 8
+    local paneTop = -12
     local paneW = width / 2 - 20
 
     local leftPane = CreateFrame("Frame", "CustomRepsLeftPane", mainFrame)
@@ -338,7 +319,7 @@ function CR.BuildMainWindow()
     leftPane:SetPoint("BOTTOMRIGHT", mainFrame, "BOTTOMLEFT", width / 2 - 8, 12)
 
     local listTitle = leftPane:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    listTitle:SetPoint("TOPLEFT", leftPane, "TOPLEFT", 4, -2)
+    listTitle:SetPoint("TOPLEFT", leftPane, "TOPLEFT", 4, -16)
     listTitle:SetJustifyH("LEFT")
     listTitle:SetText("Liste des réputations")
 

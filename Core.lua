@@ -12,7 +12,6 @@ CR.LOGO_TEXTURE = "Interface\\AddOns\\CustomReps\\Media\\Logo"
 CR.LOGOMINIMAP_TEXTURE = "Interface\\AddOns\\CustomReps\\Media\\Logo_low_pixel_bg"
 CR.ROW_HEIGHT = 40
 CR.ROW_SPACING = 8
-CR.HEADER_HEIGHT = 46
 CR.atan2 = math.atan2 or math.atan
 CR.BACKDROP_TEMPLATE = BackdropTemplateMixin and "BackdropTemplate" or nil
 
