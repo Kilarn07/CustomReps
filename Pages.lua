@@ -48,7 +48,7 @@ local function NewPage(pageName, backTarget)
     if backTarget then
         local back = CreateFrame("Button", frameName .. "BackButton", page, "UIPanelButtonTemplate")
         back:SetSize(80, 22)
-        back:SetPoint("TOPRIGHT", page, "TOPRIGHT", -22, -4)
+        back:SetPoint("TOPRIGHT", page, "TOPRIGHT", -22, -14)
         back:SetText("Retour")
         back:SetScript("OnClick", function()
             if type(backTarget) == "function" then
@@ -707,8 +707,13 @@ local function BuildJournalPage()
                     titleFS2:SetText(q.title)
                 end
 
+                local rewardIcon = rowBtn:CreateTexture(nil, "ARTWORK")
+                rewardIcon:SetSize(16, 16)
+                rewardIcon:SetPoint("TOPRIGHT", rowBtn, "TOPRIGHT", 0, -6)
+                rewardIcon:SetTexture(CR.LOGO_TEXTURE)
+
                 local rewardFS = rowBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-                rewardFS:SetPoint("TOPRIGHT", rowBtn, "TOPRIGHT", 0, -6)
+                rewardFS:SetPoint("TOPRIGHT", rowBtn, "TOPRIGHT", -20, -7)
                 rewardFS:SetText(format("+%d", q.reward))
                 rewardFS:SetTextColor(0.53, 0.75, 0.94)
 
@@ -788,7 +793,7 @@ local function BuildQuestPage()
     local rewardIcon = page:CreateTexture(nil, "ARTWORK")
     rewardIcon:SetSize(16, 16)
     rewardIcon:SetPoint("LEFT", rewardValue, "RIGHT", 6, 0)
-    rewardIcon:SetTexture("Interface\\Icons\\Achievement_Reputation_01")
+    rewardIcon:SetTexture(CR.LOGO_TEXTURE)
 
     local editBtn = CreateFrame("Button", "CustomRepsQuestEditButton", page, "UIPanelButtonTemplate")
     editBtn:SetSize(80, 22)
